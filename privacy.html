@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>개인정보처리방침</title>
+<title>개인정보처리방침 - 학교업무 자동화</title>
 <meta name="description" content="학교업무 자동화의 개인정보처리방침입니다.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,60 +12,100 @@
   <header>
     <p class="kicker"><a href="index.html">학교업무 자동화</a></p>
     <h1>개인정보처리방침</h1>
-    <p class="lead">이 프로그램은 선생님 PC와 선생님 본인의 구글 계정 안에서만 작동합니다. 프로그램을 만든 사람은 별도의 서버를 운영하지 않으며, 선생님과 학생의 자료를 받지 않습니다.</p>
-    <p class="date">시행일: 2026년 11월 6일</p>
+    <p class="lead">이 프로그램은 선생님 PC와 선생님 본인의 구글 계정 안에서 작동합니다. 프로그램을 만든 사람은 선생님과 학생의 자료를 받지 않습니다.</p>
+    <p class="date">시행일: 2026년 12월 28일 · <a href="#english">English version</a></p>
   </header>
 
   <section>
-    <h2>1. 구글 계정에서 사용하는 정보</h2>
+    <h2>1. 적용되는 프로그램</h2>
+    <p>학급경영 자동화 도우미, 교무부장 업무 프로그램, 시간표 도우미 프로그램, 업무분장 설계 프로그램, 다면평가 도우미</p>
+  </section>
+
+  <section>
+    <h2>2. 구글 계정에서 사용하는 정보</h2>
     <table>
       <thead><tr><th>권한</th><th>사용 목적</th></tr></thead>
       <tbody>
         <tr><td><code>script.projects</code></td><td>선생님 계정에 구글앱(Apps Script) 프로젝트를 만들고 코드를 올립니다.</td></tr>
         <tr><td><code>script.deployments</code></td><td>구글앱의 웹앱 주소를 만들고 새 버전으로 바꿉니다.</td></tr>
-        <tr><td><code>drive.file</code></td><td>이 프로그램이 만든 구글시트만 만들고 다룹니다. 드라이브의 다른 파일에는 접근하지 않습니다.</td></tr>
+        <tr><td><code>drive.file</code></td><td>설정과 응답을 담을 구글시트를 만듭니다. PC 프로그램은 드라이브의 다른 파일에 접근하지 않습니다.</td></tr>
         <tr><td><code>userinfo.email</code>, <code>openid</code></td><td>연결된 계정을 프로그램 화면에 표시합니다.</td></tr>
       </tbody>
     </table>
-    <p>구글 사용자 데이터를 광고에 쓰거나, 판매하거나, 제3자에게 넘기지 않습니다.</p>
+    <p>구글 사용자 데이터는 선생님이 화면에서 쓰는 위 기능에만 사용합니다. 광고에 쓰거나 판매하지 않으며, 인공지능 모델을 만들거나 학습시키는 데 쓰지 않습니다.</p>
   </section>
 
   <section>
-    <h2>2. 자료가 저장되는 곳</h2>
+    <h2>3. 만들어진 웹앱의 권한</h2>
+    <p>프로그램이 만든 웹앱은 선생님 본인의 앱입니다. 처음 쓸 때 구글이 웹앱의 권한을 따로 묻고, 선생님이 승인해야 작동합니다.</p>
+    <p>행사 신청과 메뉴 주문 웹앱은 구글시트 전체에 대한 권한을, 연수 이수증 받기, 업무 희망원 받기, 다면평가 웹앱은 구글시트와 드라이브 전체에 대한 권한을 요청합니다. 연수 이수증 받기는 이수증 글자를 읽으려고 구글문서 권한도 요청합니다. 웹앱은 이 권한으로 자기가 만든 시트와 폴더, 받은 파일을 다룹니다. 이 권한은 선생님 계정 안의 웹앱에만 주어지며, PC 프로그램이나 프로그램을 만든 사람에게는 주어지지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>4. 자료가 저장되는 곳과 보관 기간</h2>
     <table>
       <thead><tr><th>위치</th><th>저장되는 것</th></tr></thead>
       <tbody>
-        <tr><td>선생님 PC<br>(프로그램 폴더)</td><td>구글 로그인 정보, 연결된 이메일 주소, 명렬표 등 선생님이 넣은 자료, 프로그램이 만든 결과물</td></tr>
-        <tr><td>선생님 구글 계정<br>(드라이브·Apps Script)</td><td>구글앱 코드, 구글시트에 보낸 학생 명단과 설정, 학생 응답</td></tr>
+        <tr><td>선생님 PC<br>(프로그램 폴더)</td><td>구글 로그인 정보, 연결된 이메일 주소, 명렬표 등 선생님이 넣은 자료, 내려받은 응답과 결과물</td></tr>
+        <tr><td>선생님 구글 계정<br>(드라이브·Apps Script)</td><td>구글앱 코드, 구글시트에 보낸 명단과 설정, 참여자의 응답과 올린 파일</td></tr>
       </tbody>
     </table>
-    <p>학생 자료를 구글시트로 보낼지, 얼마나 보관할지는 해당 자료를 관리하는 선생님과 학교가 소속 기관의 개인정보 규정에 따라 정합니다.</p>
+    <p>자료는 선생님이 지울 때까지 보관됩니다. 얼마나 보관할지는 자료를 관리하는 선생님과 학교가 소속 기관의 개인정보 규정에 따라 정합니다.</p>
   </section>
 
   <section>
-    <h2>3. 학생이 웹앱을 쓸 때</h2>
-    <p>학생은 QR 주소로 선생님 계정의 웹앱에 접속합니다. 학생이 입력한 내용은 해당 선생님의 구글시트에 저장되며, 구글의 서비스를 통해 처리됩니다. 일부 화면은 파일 만들기 등에 쓰는 공개 도구를 인터넷에서 불러올 수 있습니다.</p>
-  </section>
-
-  <section>
-    <h2>4. 삭제와 연결 해제</h2>
+    <h2>5. 외부로 보내는 정보</h2>
+    <p>선생님과 학생의 자료를 제3자에게 넘기지 않습니다. 다만 다음 통신이 있습니다.</p>
     <ul>
-      <li><b>PC의 연결 정보:</b> 프로그램의 ‘구글 계정’ 탭에서 [연결 해제]를 누르면 PC의 로그인 정보가 지워집니다.</li>
+      <li><b>구글:</b> 위 기능을 쓰기 위해 구글 서비스와 통신합니다.</li>
+      <li><b>짧은 주소:</b> 긴 웹앱 주소를 짧게 만들 때 웹앱 주소만 is.gd 또는 tinyurl.com에 보냅니다. 명단, 응답, 이메일 주소는 보내지 않습니다.</li>
+      <li><b>새 버전 확인:</b> 프로그램이 켜질 때 프로그램 소개 사이트에 어떤 프로그램인지만 알리고 최신 버전을 물어봅니다.</li>
+      <li><b>웹앱 화면:</b> 일부 웹앱은 글꼴과 공개 도구를 인터넷(구글 글꼴, cdnjs, jsDelivr)에서 불러옵니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 자료 보호</h2>
+    <ul>
+      <li>구글과의 통신은 암호화된 연결(HTTPS)을 씁니다.</li>
+      <li>구글 비밀번호는 구글 로그인 화면에만 넣으며, 프로그램은 비밀번호를 받지 않습니다.</li>
+      <li>로그인 정보는 선생님 PC의 프로그램 폴더에 파일로 저장됩니다. PC를 함께 쓴다면 사용 뒤 연결을 해제하고, 프로그램 폴더를 그대로 다른 사람에게 주지 마세요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. 삭제와 연결 해제</h2>
+    <ul>
+      <li><b>PC의 연결 정보:</b> 프로그램에서 [연결 해제] 또는 [연결 끊기]를 누르면 PC의 로그인 정보가 지워집니다.</li>
       <li><b>권한 취소:</b> <a href="https://myaccount.google.com/permissions">구글 계정의 서드파티 연결</a>에서 언제든지 취소할 수 있습니다.</li>
-      <li><b>구글앱과 응답:</b> 선생님 구글 드라이브에서 구글시트와 앱을 지우면 됩니다. 연결을 해제해도 이 자료는 자동으로 지워지지 않습니다.</li>
+      <li><b>구글앱과 응답:</b> 선생님 구글 드라이브에서 구글시트, 앱, 받은 파일을 지우면 됩니다. 연결을 해제해도 이 자료는 자동으로 지워지지 않습니다.</li>
       <li><b>PC의 자료:</b> 프로그램 폴더의 자료를 지우면 됩니다.</li>
     </ul>
   </section>
 
   <section>
-    <h2>5. 문의와 변경</h2>
+    <h2>8. 문의와 변경</h2>
     <p>문의: <a href="mailto:lakeluise1983@gmail.com">lakeluise1983@gmail.com</a></p>
     <p>내용이 바뀌면 이 페이지에 새 내용과 시행일을 알립니다.</p>
   </section>
 
-  <section lang="en" class="en">
-    <h2>Summary in English</h2>
-    <p>This app runs only on the teacher's PC and in the teacher's own Google account. The developer runs no server and receives no user data. Google user data is used only to create and update Apps Script projects, deployments and app-created Sheets in that account, and to show the connected email address. It is not sold, used for advertising or transferred to third parties. Users can revoke access at any time in their <a href="https://myaccount.google.com/permissions">Google Account</a>.</p>
+  <section lang="en" class="en" id="english">
+    <h2>Privacy Policy (English)</h2>
+    <p><b>Scope.</b> This policy covers the five Windows desktop programs published under the name 학교업무 자동화 (School Work Automation).</p>
+    <p><b>Google user data we access and why.</b></p>
+    <ul>
+      <li><code>script.projects</code>: create Apps Script projects in the user's account and upload or update their code.</li>
+      <li><code>script.deployments</code>: publish those projects as web apps and update them.</li>
+      <li><code>drive.file</code>: create the Google Sheet that holds settings and responses. The desktop programs do not access other Drive files.</li>
+      <li><code>userinfo.email</code>, <code>openid</code>: show the connected account on screen.</li>
+    </ul>
+    <p><b>Use.</b> Google user data is used only to provide these user-facing features. It is not sold or used for advertising, and it is not used to develop, improve or train AI or machine learning models. The use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p><b>Web apps created by the programs.</b> Each created web app belongs to the user, and Google asks the user to authorize it separately. The event sign-up and menu order web apps request access to Google Sheets. The training certificate, duty preference form and peer evaluation web apps request access to Google Sheets and Google Drive, and the training certificate web app also requests Google Docs access to read text from certificates. They use it to handle the sheets, folders and uploaded files they create. That access is given only to the web app in the user's account, not to the desktop programs or the developer.</p>
+    <p><b>Storage and retention.</b> Sign-in tokens, the connected email address and work files are stored on the user's PC. Web app code, sheets and responses are stored in the user's own Google account. They are kept until the user deletes them. The developer does not receive them.</p>
+    <p><b>Sharing.</b> User and student data is not transferred to third parties. When a short link is made, only the web app address is sent to is.gd or tinyurl.com. When a program starts, it asks the program website for the latest version and sends only the program's identifier. Some web apps load fonts and public libraries from Google Fonts, cdnjs and jsDelivr.</p>
+    <p><b>Protection.</b> Communication with Google uses HTTPS. The programs never receive the user's Google password. Sign-in tokens are stored as a file in the program folder on the user's PC, so users of shared PCs should disconnect after use.</p>
+    <p><b>Deletion.</b> The disconnect button ([연결 해제] or [연결 끊기]) deletes the sign-in token from the PC. Users can revoke access at any time in their <a href="https://myaccount.google.com/permissions">Google Account</a>, and can delete the created apps, sheets and files in their own Google Drive.</p>
+    <p><b>Contact.</b> <a href="mailto:lakeluise1983@gmail.com">lakeluise1983@gmail.com</a></p>
   </section>
 
   <footer>

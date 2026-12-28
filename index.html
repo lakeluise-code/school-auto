@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학교업무 자동화</title>
-<meta name="description" content="학교 선생님이 자기 구글 계정에 학급 업무용 구글앱을 만들어 쓰도록 돕는 Windows 프로그램입니다.">
+<meta name="description" content="학교 선생님이 자기 구글 계정에 학교 업무용 구글앱을 만들어 쓰도록 돕는 Windows 프로그램입니다.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,41 +12,63 @@
   <header>
     <p class="kicker">학교 선생님을 위한 Windows 프로그램</p>
     <h1>학교업무 자동화</h1>
-    <p class="lead">동아리 배정, 설문, 신청, 학급 임원 선거처럼 학생이 휴대폰으로 참여하는 학교 업무를 위해, 선생님 본인의 구글 계정에 구글앱을 만들어 줍니다.</p>
-    <p class="date">이 이름으로 구글 로그인을 쓰는 프로그램: 학급경영 자동화 도우미</p>
+    <p class="lead">설문, 신청, 배정, 결보강 일지, 희망원 받기처럼 여러 사람이 휴대폰이나 PC로 참여하는 학교 업무를 위해, 선생님 본인의 구글 계정에 구글앱을 만들어 줍니다.</p>
+    <p class="date"><a href="#english">English description</a></p>
   </header>
+
+  <section>
+    <h2>이 이름으로 구글 로그인을 쓰는 프로그램</h2>
+    <table>
+      <thead><tr><th>프로그램</th><th>구글 계정에 만드는 것</th></tr></thead>
+      <tbody>
+        <tr><td>학급경영 자동화 도우미</td><td>부서 배정, 설문·신청, 학급 임원 선거 등 학급용 웹앱과 구글시트</td></tr>
+        <tr><td>교무부장 업무 프로그램</td><td>교직원 설문, 행사 신청, 메뉴 주문, 연수 이수증 받기, 반 배정 확인 웹앱과 구글시트</td></tr>
+        <tr><td>시간표 도우미 프로그램</td><td>결보강 일지 웹앱과 구글시트</td></tr>
+        <tr><td>업무분장 설계 프로그램</td><td>업무 희망원을 받는 웹앱과 구글시트</td></tr>
+        <tr><td>다면평가 도우미</td><td>평가자가 점수를 넣는 웹앱과 구글시트</td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <section>
     <h2>어떻게 쓰나요</h2>
     <ol class="steps">
-      <li><b>PC에서 프로그램 실행</b><span>명렬표 등 학급 자료는 선생님 PC에 저장됩니다.</span></li>
+      <li><b>PC에서 프로그램 실행</b><span>명렬표 등 업무 자료는 선생님 PC에 저장됩니다.</span></li>
       <li><b>본인 구글 계정으로 로그인</b><span>구글앱을 만들고 고치는 데 필요한 권한만 요청합니다.</span></li>
-      <li><b>구글앱 만들기</b><span>선생님 드라이브에 구글시트와 웹앱이 만들어집니다.</span></li>
-      <li><b>학생은 QR로 참여</b><span>결과는 선생님 구글시트에 모이고, 프로그램으로 내려받습니다.</span></li>
+      <li><b>구글앱 만들기</b><span>선생님 구글 계정에 구글시트와 웹앱이 만들어집니다.</span></li>
+      <li><b>주소나 QR로 참여</b><span>응답은 선생님 구글 계정에 모이고, 프로그램으로 내려받습니다.</span></li>
     </ol>
   </section>
 
   <section>
-    <h2>구글 계정으로 하는 일</h2>
+    <h2>구글 권한을 요청하는 까닭</h2>
     <table>
-      <thead><tr><th>구글에서 표시되는 권한</th><th>쓰는 곳</th></tr></thead>
+      <thead><tr><th>권한</th><th>쓰는 곳</th></tr></thead>
       <tbody>
         <tr><td>Apps Script 프로젝트 만들기·고치기</td><td>구글앱 코드를 선생님 계정에 올립니다.</td></tr>
-        <tr><td>Apps Script 배포 만들기·고치기</td><td>학생이 접속할 웹앱 주소를 만듭니다.</td></tr>
-        <tr><td>이 앱으로 만든 드라이브 파일 다루기</td><td>프로그램이 만든 구글시트만 다룹니다. 드라이브의 다른 파일은 볼 수 없습니다.</td></tr>
+        <tr><td>Apps Script 배포 만들기·고치기</td><td>참여자가 접속할 웹앱 주소를 만듭니다.</td></tr>
+        <tr><td>이 앱으로 만든 드라이브 파일 다루기</td><td>프로그램이 구글시트를 만듭니다. PC 프로그램은 드라이브의 다른 파일을 볼 수 없습니다.</td></tr>
         <tr><td>이메일 주소 보기</td><td>어느 계정에 연결됐는지 프로그램 화면에 보여 줍니다.</td></tr>
       </tbody>
     </table>
-    <p class="note">자료는 프로그램을 만든 사람에게 전달되지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</p>
+    <p class="note">만들어진 웹앱은 선생님 본인의 앱이며, 처음 쓸 때 선생님이 권한을 따로 승인합니다. 자료는 프로그램을 만든 사람에게 전달되지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</p>
   </section>
 
-  <section lang="en" class="en">
-    <h2>About this app</h2>
-    <p>This Windows desktop app helps Korean school teachers create Google Apps Script web apps and Google Sheets in their own Google account, for class activities such as club assignment, surveys and class elections. Data stays on the teacher's PC and in the teacher's own Google account. It is not sent to the developer. See the <a href="privacy.html">privacy policy</a>.</p>
+  <section lang="en" class="en" id="english">
+    <h2>About this app (English)</h2>
+    <p><b>학교업무 자동화</b> (School Work Automation) is a set of five Windows desktop programs for Korean school teachers. Each program creates Google Apps Script web apps and Google Sheets in the teacher's own Google account, for school tasks such as surveys, sign-ups, club assignment, class elections, substitute-teaching logs, duty preference forms and peer evaluation.</p>
+    <p><b>Why it requests Google user data</b></p>
+    <ul>
+      <li><code>script.projects</code>: to create the web app's Apps Script project in the teacher's account and upload or update its code.</li>
+      <li><code>script.deployments</code>: to publish that project as a web app, get its address, and update it to a new version.</li>
+      <li><code>drive.file</code>: to create the Google Sheet that stores the settings and responses. The desktop program cannot see other Drive files.</li>
+      <li><code>userinfo.email</code>, <code>openid</code>: to show which account is connected.</li>
+    </ul>
+    <p>Data stays on the teacher's PC and in the teacher's own Google account. It is not sent to the developer. See the <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <footer>
-    <a href="privacy.html">개인정보처리방침</a>
+    <a href="privacy.html">개인정보처리방침 (Privacy Policy)</a>
     <span>문의: <a href="mailto:lakeluise1983@gmail.com">lakeluise1983@gmail.com</a></span>
   </footer>
 </main>

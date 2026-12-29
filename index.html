@@ -1,23 +1,464 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>학교업무 자동화</title>
-<meta name="description" content="학교 선생님이 자기 구글 계정에 학교 업무용 구글앱을 만들어 쓰도록 돕는 Windows 프로그램입니다.">
-<link rel="stylesheet" href="style.css">
+<base target="_top">
+<title>학교업무 자동화 | 학교 업무 도구함</title>
+<meta name="description" content="학교 선생님을 위한 무료 업무 자동화 프로그램과 규정·매뉴얼 도구 모음입니다.">
+<link rel="canonical" href="https://schoolauto.co.kr/">
+<script>var BASE = "https://script.google.com/macros/s/AKfycbzvRNzV25IWs0XsqIdl-JZTzDh4BW-YbZzV2ht3BqWNLs8lEyqaW8wsCHgzKEvlfJv7nA/exec";</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ── 학교 업무 도구함 공통 스타일 (허브·규정 도우미 공용) ── */
+:root{  /* 2026-12-12 운리중 업무 프로그램 디자인 기준 색에 맞춤 */
+  --coral:#D97757; --coral-dk:#B85A3B; --coral-soft:#F7DED2; --coral-bg:#FDF3EE;
+  --green:#3F6B47; --green-dk:#2F5538; --sage:#8FA86B; --sage-soft:#E3EBD5; --green-bg:#F2F6EC;
+  --bg:#F5F2EB; --paper:#FFFFFF; --sand:#EFEADF; --line:#E2D8C6; --line-soft:#ECE5D8;
+  --ink:#2B2622; --muted:#6B6A64; --faint:#8D8578;
+  --blue:#4F7396; --blue-soft:#DCE8F2; --yellow:#FFE8A3; --red:#B4412F; --red-soft:#F8DAD3;
+  --r:14px; --shadow:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* 기준 배지 : 공통(법령·지침) / 학교 규정(학교마다 다름) */
+.src{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.src.common{background:var(--sage-soft);color:var(--green-dk)}
+.src.common::before{content:"⚖"}
+.src.school{background:var(--coral-soft);color:var(--coral-dk)}
+.src.school::before{content:"🏫"}
+.schoolbox{position:relative;border:1.5px dashed var(--coral);background:var(--coral-bg);border-radius:12px;padding:14px 16px 12px;margin:12px 0}
+.schoolbox::after{content:"학교마다 다름";position:absolute;top:-10px;right:12px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.commonbox{border:1px solid #CFDCBF;background:var(--green-bg);border-radius:12px;padding:14px 16px;margin:12px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--muted);align-items:center}
+
+/* 상단바 (도구 페이지) */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(245,242,235,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.back:hover{color:var(--coral);border-color:var(--coral)}
+.topbar .ttl{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.topbar .sp{flex:1}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--muted)}
+.iconbtn:hover{border-color:var(--green);color:var(--green)}
+
+/* 도구 머리말 */
+.intro{padding:28px 0 8px}
+.intro h1{font-size:clamp(24px,3.6vw,32px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.25}
+.intro p{margin:0;color:var(--muted);max-width:760px}
+.basis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.stamp{display:inline-flex;flex-direction:column;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.35}
+.stamp b{font-size:12.5px}
+.stamp span{color:var(--muted)}
+.stamp.school{border-color:#EBC3B1;background:var(--coral-bg)}
+.stamp.common{border-color:#CFDCBF;background:var(--green-bg)}
+
+/* 탭 (세그먼트) */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 16px;padding:5px;background:var(--sand);border-radius:12px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(max-width:640px){.seg{width:100%;flex-wrap:nowrap;overflow-x:auto}.seg button{white-space:nowrap}}
+
+/* 패널·카드 */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h3{font-size:15px;margin:18px 0 8px}
+.panel .desc{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid2{display:block}
+/* 도구 페이지는 한 줄 흐름(위→아래)으로 읽게 폭을 좁힌다 */
+body.tool .wrap{max-width:860px}
+
+/* 접어 두기 : 부가 정보는 펼쳐서 보게 */
+details.fold{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+details.fold>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"펼쳐 보기 ▸";margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted)}
+details.fold[open]>summary::after{content:"접기 ▾"}
+details.fold>summary:hover::after{color:var(--green)}
+details.fold>.in{padding:0 18px 16px}
+details.fold>.in>h2{font-size:16px;margin:8px 0}
+.basisline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+details.basisd>summary{list-style:none;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+details.basisd>summary::-webkit-details-marker{display:none}
+details.basisd>summary::after{content:"▸"}
+details.basisd[open]>summary::after{content:"▾"}
+.more-btn{display:block;width:100%;margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.more-btn:hover{border-color:var(--green);color:var(--green)}
+
+/* 질문 선택지 */
+.q{font-weight:700;margin:14px 0 8px;font-size:15px}
+.q small{font-weight:500;color:var(--muted);margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 13px;font-size:14px;cursor:pointer;text-align:left;line-height:1.35}
+.opt:hover{border-color:var(--sage)}
+.opt.on{border-color:var(--green);background:var(--green-bg);color:var(--green-dk);font-weight:700}
+.opt small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+
+/* 입력 */
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.field input,.field select{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--paper);font-size:15px;color:var(--ink);min-width:0}
+.field input:focus,.field select:focus,.search input:focus{outline:none;border-color:var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row .field{flex:1 1 150px}
+.num{width:80px!important;flex:0 0 auto}
+
+/* 결과 */
+.verdict{border-radius:12px;padding:16px 18px;margin-top:16px;border:1px solid}
+.verdict .big{font-size:20px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verdict.ok{background:var(--green-bg);border-color:#CFDCBF}
+.verdict.ok .big{color:var(--green-dk)}
+.verdict.warn{background:#FFF7E0;border-color:#F0DCA0}
+.verdict.warn .big{color:#8A6A00}
+.verdict.no{background:var(--red-soft);border-color:#EDB9AD}
+.verdict.no .big{color:var(--red)}
+.verdict.info{background:#EEF4F9;border-color:#C9DAE8}
+.verdict.info .big{color:var(--blue)}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.verdict li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-top:10px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+
+/* 조문 인용 */
+details.law{border:1px solid var(--line-soft);border-radius:10px;background:#FCFAF6;margin-top:10px}
+details.law summary{cursor:pointer;padding:8px 12px;font-size:13px;color:var(--muted);font-weight:600;list-style:none}
+details.law summary::-webkit-details-marker{display:none}
+details.law summary::before{content:"▸ ";}
+details.law[open] summary::before{content:"▾ ";}
+details.law div{padding:0 14px 12px;font-size:13.5px;white-space:pre-line}
+
+/* 표 */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--sand);font-size:13px;color:var(--muted);font-weight:700}
+table.t tr:hover td{background:#FCFAF6}
+.tscroll{overflow-x:auto}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.15s}
+.btn.primary{background:var(--coral);color:#fff}
+.btn.primary:hover{background:var(--coral-dk)}
+.btn.green{background:var(--green);color:#fff}
+.btn.green:hover{background:var(--green-dk)}
+.btn.ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+
+.footer{padding:32px 0 48px;color:var(--faint);font-size:12.5px;text-align:center}
+.footer a{color:var(--muted)}
+details.copy{max-width:720px;margin:10px auto 0;text-align:left}
+details.copy summary{cursor:pointer;text-align:center;list-style:none;color:var(--faint)}
+details.copy summary::-webkit-details-marker{display:none}
+details.copy summary:hover{color:var(--muted)}
+details.copy div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.65}
+details.copy p{margin:6px 0}
+
+/* 공유 모달 */
+.modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal .box{background:var(--paper);border-radius:18px;padding:22px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal .box h4{margin:0 0 4px;font-size:16px}
+.modal .qr{margin:14px auto;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+.modal .qr img,.modal .qr svg{width:220px;height:220px}
+.modal .url{font-size:11.5px;color:var(--muted);word-break:break-all;background:var(--bg);border-radius:8px;padding:8px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:120;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{.topbar,.seg,.footer,.iconbtn,.noprint{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+</style>
+<script>
+/* ── 공통 동작: 페이지 주소·링크 복사·QR ── */
+/* 주소 규칙: home=처음 화면, hub=규정·매뉴얼 도구함(?p=reg), programs=업무 프로그램, 그 밖=도구(?p=키) */
+function pageUrl(p, hash){
+  if (window.__PREVIEW){
+    var f = p === 'home' ? 'Home' : p === 'hub' ? 'Hub' : p === 'programs' ? 'Index'
+          : p === 'flow' ? 'Flow' : p === 'gas' ? 'Setup' : 'T_' + p;
+    return f + '.html' + (hash ? '#' + hash : '');
+  }
+  var base = (typeof BASE === 'string' && BASE) ? BASE : '';
+  var key = p === 'hub' ? 'reg' : p;
+  // 앱스크립트 화면은 iframe 이라 #해시를 못 받으므로 &s= 로 넘긴다
+  return base + (key && key !== 'home' ? '?p=' + key : '') + (hash ? '&s=' + hash : '');
+}
+/* 저작권 안내 (모든 페이지 하단 .footer 에 붙는다) */
+function copyrightHtml(){
+  return '<details class="copy"><summary>© 2026 문형민 (운리중학교) · 저작권 안내</summary><div>' +
+    '<p><b>저작권</b> 「학교 업무 도구함」의 기획과 분류, 도구별 안내 글과 문구, 계산·판정 방식, 화면 디자인과 코드는 제작자가 직접 만든 것입니다. All rights reserved. 무단 복제·재배포를 금합니다.</p>' +
+    '<p><b>근거 자료</b> 안내에 인용한 법령·훈령·예규·고시와 교육부·교육청 자료의 원문은 저작권법 제7조에 따라 보호받지 않는 저작물로, 누구나 자유롭게 활용할 수 있습니다. 운리중학교 규정은 학교 구성원 안내를 위해 인용했습니다.</p>' +
+    '<p><b>공식 서비스 아님</b> 이 사이트는 교육부·교육청의 공식 서비스가 아니며, 규정 해석의 최종 판단은 원문과 학교장 결정에 따릅니다.</p>' +
+    '<p><b>함께 쓴 오픈소스</b> Pretendard 글꼴(SIL OFL 1.1, © Kil Hyung-jin) · qrcode-generator(MIT, © Kazuhiko Arase)</p>' +
+    '</div></details>';
+}
+function wireLinks(root){
+  (root || document).querySelectorAll('[data-go]').forEach(function(a){
+    a.href = pageUrl(a.getAttribute('data-go'), a.getAttribute('data-hash'));
+    a.target = '_top';
+  });
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  if (!t){ t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+}
+function copyText(s, okMsg){
+  okMsg = okMsg || '링크를 복사했습니다';
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(okMsg); } catch(e){ prompt('아래 주소를 복사하세요', s); }
+    ta.remove();
+  }
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(s).then(function(){ toast(okMsg); }, fallback);
+  } else fallback();
+}
+function shareUrl(p){ var u = pageUrl(p); return /^https?:/.test(u) ? u : location.href.replace(/[^\/]*$/, '') + u; }
+function showQR(p, title){
+  var url = shareUrl(p);
+  var m = document.createElement('div'); m.className = 'modal';
+  var qrHtml = '';
+  try { var q = qrcode(0, 'M'); q.addData(url); q.make(); qrHtml = q.createSvgTag({cellSize:5, margin:2, scalable:true}); } catch(e){ qrHtml = '<small>QR을 만들지 못했습니다</small>'; }
+  m.innerHTML = '<div class="box"><h4>' + title + '</h4><div class="small muted">휴대폰 카메라로 비추면 바로 열립니다</div>' +
+    '<div class="qr">' + qrHtml + '</div><div class="url">' + url + '</div>' +
+    '<div class="row" style="justify-content:center"><button class="btn ghost" data-a="copy">링크 복사</button><button class="btn green" data-a="close">닫기</button></div></div>';
+  m.addEventListener('click', function(e){
+    var a = e.target.getAttribute('data-a');
+    if (e.target === m || a === 'close') m.remove();
+    if (a === 'copy') copyText(url);
+  });
+  document.body.appendChild(m);
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function segTabs(sel, onChange){
+  var seg = document.querySelector(sel); if (!seg) return;
+  seg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    seg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    document.querySelectorAll('[data-pane]').forEach(function(p){ p.classList.toggle('hide', p.getAttribute('data-pane') !== b.getAttribute('data-tab')); });
+    if (onChange) onChange(b.getAttribute('data-tab'));
+  });
+}
+/* 선택지 그룹: <div class="opts" data-name="x"><button class="opt" data-v="..."> */
+function optGroup(el, onPick){
+  el.addEventListener('click', function(e){
+    var b = e.target.closest('.opt'); if (!b) return;
+    el.querySelectorAll('.opt').forEach(function(x){ x.classList.toggle('on', x === b); });
+    onPick(b.getAttribute('data-v'), b);
+  });
+}
+/* 방문자 수 — 브라우저마다 '오늘 처음'일 때만 올린다(새로고침해도 안 늘어남).
+   숫자를 보여 줄 곳이 없어도 집계는 한다. 보여 주려면 #visitBox 안에 .vd(오늘)·.vt(누계)를 두면 된다. */
+function visitKey(){
+  var kst = new Date(Date.now() + 9 * 3600000);     // 한국 날짜 기준(서버와 맞춤)
+  return 'visit.' + kst.toISOString().slice(0, 10);
+}
+function showVisitNums(v){
+  if (!v) return;
+  var box = document.getElementById('visitBox');
+  if (!box) return;
+  var d = box.querySelector('.vd'), t = box.querySelector('.vt');
+  if (d) d.textContent = Number(v.today || 0).toLocaleString('ko-KR');
+  if (t) t.textContent = Number(v.total || 0).toLocaleString('ko-KR');
+  box.classList.add('on');
+}
+function countVisit(){
+  if (typeof google === 'undefined' || !google.script || !google.script.run) return;  // 로컬 미리보기
+  var first = true;
+  try {
+    var k = visitKey();
+    first = !localStorage.getItem(k);
+    if (first) localStorage.setItem(k, '1');
+  } catch (e) {}                                     // 저장이 막혀 있으면 그냥 센다
+  var run = google.script.run.withSuccessHandler(showVisitNums).withFailureHandler(function(){});
+  if (first) run.bumpVisit(); else run.getVisits();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.footer').forEach(function(f){ f.insertAdjacentHTML('beforeend', copyrightHtml()); });
+  wireLinks();
+  countVisit();
+});
+</script>
+
+<script>
+/* 규정·매뉴얼 도구 목록 — Hub(규정·매뉴얼)와 Home(처음 화면 찾기)이 함께 쓴다. 도구를 더하면 여기만 고친다. */
+/* ready: 페이지가 만들어진 도구 / key: 중요 표시 / sch: 운리중 규정 포함 / rule: 운리중 규정 원문(규정원문_갱신.py 로 만든 페이지) */
+var CATS = [
+  {id:'work', ic:'🗂️', t:'복무·인사', d:'휴가, 휴직, 겸직, 연수비, 결재선 · 인사자문위·강사·자치 규정', items:[
+    {k:'leave', e:'🌿', t:'교원 휴가', d:'연가 일수, 공가·병가·특별휴가, 장기재직휴가', ready:1, sch:1, q:'휴가 연가 병가 공가 특별휴가 경조사 육아시간 가족돌봄 장기재직 반일연가'},
+    {k:'hyujik', ready:1, e:'🧳', t:'교원 휴직·복직', d:'휴직 종류별 기간·봉급·승급·서류, 병가에서 질병휴직으로', q:'휴직 복직 질병휴직 육아휴직 병가 유학휴직 동반휴직 가족돌봄 자율연수휴직 불임 난임 입양 연장 휴직원 복직원'},
+    {k:'sidejob', ready:1, e:'🧾', t:'겸직·외부강의 판별', d:'신고 대상인지 겸직 허가 대상인지 질문으로 가려내기', q:'겸직 외부강의 신고 허가 사교육 유튜브 개인방송'},
+    {k:'selftrain', ready:1, e:'📚', t:'자율연수비 정산', d:'지급 기준과 정산 방법', sch:1, q:'자율연수비 연수비 정산 영수증'},
+    {k:'vacduty', ready:1, key:1, e:'🏖️', t:'방학 중 복무 · 41조 연수', d:'나이스 상신 방법, 시간 쪼개 쓰기, 국외 연수와 해외여행 구분', sch:1, q:'41조 41조연수 방학 복무 상신 근무지외연수 휴업일 국외자율연수 해외여행 공무외국외여행 근무지이탈'},
+    {k:'vacwork', ready:1, e:'📅', t:'방학 중 비근무 직종 근무일수', d:'근무일을 고르면 연간 근무일수·주휴 계산', q:'방학중 비근무 교육공무직 근무일수 주휴'},
+    {k:'deleg', e:'✍️', t:'전결권자 찾기', d:'문서별 결재선, 예산 품의 금액별 결재선', ready:1, sch:1, q:'전결 결재 결재선 위임전결 품의 예산'},
+    {k:'rhr', rule:1, ready:1, sch:1, e:'👥', t:'인사자문위원회 규정', d:'보직교사·담임 배정, 포상·연수 추천, 교원 감축 기준', q:'인사자문위원회 인사자문위 보직 부장 담임배정 포상 연수 감독 가산점 감축 정년'},
+    {k:'rlong', rule:1, ready:1, sch:1, e:'🏖️', t:'장기재직휴가 규정·신청서', d:'휴가 일수, 사용 제한 시기, 우선순위, 신청서 양식', q:'장기재직휴가 장기재직 휴가 신청서 수요조사'},
+    {k:'rlecturer', rule:1, ready:1, sch:1, e:'🧑‍🏫', t:'강사 운영 규정', d:'단기강사 임용 사유·자격, 강사료 단가', q:'강사 시간강사 단기강사 강사료 임용'},
+    {k:'rauto', rule:1, ready:1, sch:1, e:'🗳️', t:'학교자치회·교직원회·학부모회 규정', d:'자치 조직의 구성·임원·회의 규정', q:'학교자치회 자치 교직원회 교직원회의 학부모회 학생회 대의원'}
+  ]},
+  {id:'hak', ic:'🧑‍🎓', t:'학적·출결', d:'결석 처리, 감염병, 체험학습 · 학업성적관리 규정, 학칙', items:[
+    {k:'record', ready:1, key:1, e:'📒', t:'학교생활기록부 기재요령', d:'영역별로 적을 것과 적으면 안 되는 것, 글자수, 점검표, 자주 묻는 질문', q:'생기부 학생부 학교생활기록부 기재요령 길라잡이 세특 세부능력및특기사항 창의적체험활동 창체 자율동아리 봉사활동 수상경력 독서활동 행동특성 종합의견 정정대장 글자수 기재금지 점검'},
+    {k:'attend', e:'🩺', t:'출결 처리 도우미', d:'결석 사유별 처리 구분·증빙·결재선', ready:1, sch:1, q:'출결 결석 지각 조퇴 결과 질병 미인정 경조사 생리'},
+    {k:'infect', ready:1, e:'🦠', t:'감염병 등교중지·출석인정', d:'병명으로 등교중지 기간과 출석인정 절차 확인', sch:1, q:'감염병 등교중지 독감 인플루엔자 수두 코로나 출석인정'},
+    {k:'fieldtrip', e:'🧳', t:'교외체험학습 계산기', d:'휴일 뺀 신청 마감일, 보고서 기한, 남은 일수', ready:1, sch:1, q:'교외체험학습 체험학습 가족여행 신청기한 보고서'},
+    {k:'foreign', ready:1, e:'🌏', t:'외국 국적·귀국 학생 학적', d:'상담부터 서류, 학적 처리까지 순서대로', sch:1, q:'외국인 귀국 다문화 편입학 재취학 아포스티유 학적'},
+    {k:'rscore', rule:1, ready:1, sch:1, e:'📊', t:'학업성적관리 규정', d:'평가 계획, 정기시험·수행평가, 이의신청, 성적 처리', q:'학업성적관리규정 성적 평가 정기시험 수행평가 이의신청 인정점 사정회 근면상 포상 부정행위'},
+    {k:'rschool', rule:1, ready:1, sch:1, e:'🏫', t:'학교규칙(학칙)', d:'학기·휴업일, 입학·전학, 출결, 포상·징계', q:'학교규칙 학칙 입학 전학 전입 휴업일 수업일수 조기진급 의무교육관리위원회 학업중단'}
+  ]},
+  {id:'life', ic:'🛡️', t:'학생 생활·안전', d:'학교폭력, 도전행동, 안전사고 · 학생생활규칙', items:[
+    {k:'violence', e:'⚖️', t:'학교폭력 사안처리 절차', d:'신고 접수부터 심의·조치까지 단계와 기한', key:1, ready:1, q:'학교폭력 학폭 사안처리 신고 전담기구 심의위원회 자체해결 조치'},
+    {k:'challenge', ready:1, e:'🤝', t:'도전행동 생활지도', d:'도전행동을 만났을 때 먼저 할 일과 하지 말 일', q:'도전행동 특수 행동지원 생활지도'},
+    {k:'safety', ready:1, e:'🚑', t:'학교 안전·긴급 대응', d:'응급환자 이송, 안전사고, 비상연락 절차', sch:1, q:'안전 응급 사고 119 중대재해 비상연락 화재'},
+    {k:'outdoor', ready:1, e:'🌤️', t:'야외활동 가능 여부', d:'미세먼지·폭염 수치로 야외활동 판단', q:'야외활동 미세먼지 초미세먼지 폭염 체감온도 오존'},
+    {k:'rlife', rule:1, ready:1, sch:1, e:'🧑‍🎓', t:'학생생활규칙', d:'생활 규칙, 생활교육위원회, 징계, 학생자치활동', q:'학생생활규칙 생활규칙 용모 스마트기기 휴대폰 소지품 징계 생활교육위원회 선도 학생회 학생자치'}
+  ]},
+  {id:'protect', ic:'🏫', t:'교육활동 보호·민원', d:'침해 사안 대응, 법률 용어, 민원, 학부모 상담', items:[
+    {k:'infringe', ready:1, e:'🧭', t:'교육활동 침해 사안 대응', d:'침해 여부 판단과 대응 순서 따라가기', sch:1, q:'교육활동 침해 교권 교권보호위원회 대응'},
+    {k:'lawterms', ready:1, e:'📖', t:'교육활동 보호 법률 용어', d:'꼭 알아야 할 용어 익히고 퀴즈로 확인', q:'교원지위법 용어 퀴즈 교육활동 보호'},
+    {k:'complaint', ready:1, e:'☎️', t:'상담과 민원 구분', d:'사례로 경계 구분, 민원이면 처리 절차', sch:1, q:'민원 상담 민원대응팀 특이민원 녹음'},
+    {k:'parentmeet', ready:1, e:'💬', t:'학부모 상담 준비', d:'상담 흐름과 어려운 장면 미리 연습', q:'학부모 상담 상담주간 대화'}
+  ]},
+  {id:'neis', ic:'🖥️', t:'나이스 업무', d:'메뉴 경로·처리 순서·자주 묻는 질문 (사용자 설명서 기반)', items:[
+    {k:'neis', ready:1, e:'🖥️', t:'나이스 업무 길잡이', d:'업무 43개를 검색: 메뉴 경로·처리 순서·유의점·자주 묻는 질문', q:'나이스 NEIS 메뉴 사용법 설명서 매뉴얼 입력 처리 자주묻는질문 FAQ'},
+    {k:'neis', ready:1, e:'🔀', t:'전입 관리', d:'전입생 등록·자료요청·전입자료 반영', h:'nb461ba', q:'전입 전학 전입생 자료요청 학적'},
+    {k:'neis', ready:1, e:'📤', t:'전출 관리', d:'전출자료 접수·학생부 생성·자료 전송', h:'n61c144', q:'전출 전학 전출생 자료전송 학적반영일자'},
+    {k:'neis', ready:1, e:'🔢', t:'진급대상자 반편성', d:'학년말 반편성·진급 처리', h:'ncdb25e', q:'반편성 진급 학년말 새학년'},
+    {k:'neis', ready:1, e:'📊', t:'학기말 성적처리', d:'성적 산출·마감·세특 반영', h:'nf42487', q:'성적처리 학기말 성적산출 마감 세특 성취도'},
+    {k:'neis', ready:1, e:'📒', t:'학교생활기록부 관리', d:'학년말 학생부 반영·검증·마감', h:'n2f12e5', q:'학생부 생기부 학교생활기록부 마감 반영 검증'},
+    {k:'neis', ready:1, e:'✏️', t:'학생부 정정대장', d:'정정 대장 등록·처리', h:'n469922', q:'정정 정정대장 학생부 수정'},
+    {k:'neis', ready:1, e:'🎓', t:'졸업 처리', d:'졸업대장·졸업생 학적 처리', h:'n0eae2a', q:'졸업 졸업대장 졸업처리'}
+  ]},
+  {id:'skill', ic:'🎓', t:'연수·업무 역량', d:'청렴, 디지털 역량, 공문 작성, 학부모 의무교육', items:[
+    {k:'integrity', ready:1, e:'🤲', t:'청렴 연수', d:'청탁금지법·행동강령을 문제로 풀어 보기', q:'청렴 청탁금지법 행동강령 이해충돌 갑질 선물'},
+    {k:'aidigital', ready:1, e:'💻', t:'AI·디지털 교육역량 진단', d:'문항에 답하면 영역별 결과와 실천 과제', q:'AI 디지털 역량 진단 에듀테크'},
+    {k:'docwrite', ready:1, e:'📝', t:'공문·회의록 작성', d:'공문서 작성 규칙과 회의록 쓰는 법, 스스로 점검', q:'공문 공문서 기안 회의록 작성법 띄어쓰기 날짜 표기'},
+    {k:'parentedu', ready:1, e:'👪', t:'학부모 법정 의무교육', d:'학부모가 받아야 할 법정 교육 안내', q:'학부모 교육 법정 의무교육 연수'}
+  ]}
+];
+</script>
+
+<script>
+/* 업무 자동화 프로그램 목록 — build_index.py 가 만든다(처음 화면 찾기용). 직접 고치지 말 것 */
+var PROGS = [{"k": "schoolstart", "ic": "🏫", "t": "학급경영 자동화 도우미", "one": "담임이 한 해 동안 하는 명렬표·서류·자리·시간표·학생 참여 일을 한 곳에서", "q": "서류는 한글 필요 구글앱 메뉴만 계정 연결 나이스 명렬표로 정렬된 명렬표·학기초 서류 18종 자리배치·청소구역·시간표·학번 라벨 동아리·주제선택 배정, 설문·신청·임원선거·체험학습·반티 구글앱"}, {"k": "gyomu", "ic": "🗂️", "t": "교무부장 업무 프로그램", "one": "교직원 명부 하나로 순위표·학사일정·채용서류·수당·구글앱까지 12가지", "q": "채용서류는 한글 필요 구글앱 4개만 계정 연결 외부감독·장기재직·감축교과·비담임 순위표 학사일정 편성·연간달력, 채용서류, 주휴수당 행사·연수·반배정 확인·설문 구글앱"}, {"k": "lunch", "ic": "🍱", "t": "급식실 운영 도우미", "one": "급식실 자리·배식 시정표를 만들고, 급식 지도교사를 달마다 편성", "q": "구글·한글 불필요 Excel 급식실 그림에 학급 구역·배식대를 끌어 놓기 배식 시간·입장 순서 로테이션, 시험 기간 시정표 교사 시간표로 4교시 수업 요일을 피해 지도교사 편성"}, {"k": "helper", "ic": "🤖", "t": "교무 자동화 비서", "one": "교무부장 PC 트레이에 늘 떠서 주간계획·업무포털·복무상신·공람 문서·쿨메시지 보관을 대신 챙기는 개인용 프로그램", "q": "개인용 · 소개만 화면 일곱 다음 주 주간업무계획·월중행사 자동 생성, 안내문 쿨메신저 발송 출근 전 업무포털(나이스·K-에듀파인) 로그인 준비 말로 요청하면 나이스 복무상신(휴대폰에서도) 결재·공람·발송대기 문서 현황을 바탕화면 작은 숫자판으로 쌓인 공람 문서를 한 줄 요약으로 훑고, 할 일과 기한만 골라 보기 몇 년 치 쿨메시지를 저장해 두고 이름·낱말로 다시 찾기"}, {"k": "edupc", "ic": "🖨️", "t": "PC업무 도우미", "one": "한글 변환·합치기, 파일명 한꺼번에 바꾸기, 스캔·프린터·학교별 IP 설정을 버튼으로", "q": "변환은 한글 필요 설치는 관리자 확인 HWP→HWPX·PDF를 폴더째 변환, 여러 파일을 하나로 합치기 사진·스캔·제출 파일 이름을 한꺼번에 바꾸기 잘 되는 PC의 스캔·프린터 설정을 꾸러미로 옮겨 설치 겸임 학교마다 고정 IP를 한 번에 바꾸기"}, {"k": "swap", "ic": "🔁", "t": "시간표 도우미 프로그램", "one": "결강 기간 수업 교체·보강 추천과 쿨메시지 안내, 시험·자습감독 배정, 결보강 일지", "q": "일지·공지 출력은 한글 결보강 일지만 계정 연결 결강 교사와 결강 기간(날짜)만 정하면 교시마다 교체·보강 추천 → [적용] 정기고사 시험감독·자습감독을 따로 세어 누적까지 공평하게 자동 배정 바뀐 수업을 해당 선생님께 쿨메시지 안내 + 그날 아침 예약 결보강 일지 웹앱 — 상대 선생님이 확인"}, {"k": "banpyeon", "ic": "🧮", "t": "반편성 도우미", "one": "학폭 분리·같은 반/다른 반 조건과 선택과목 합반을 지키며 새 학년 반을 고르게 나누고 나이스 업로드 파일까지", "q": "구글·한글 불필요 Ver.3.2 나이스가 못 하는 학폭 분리(최우선)·다른 반·같은 반·반마다 나누기 조건 반마다 남녀 수·반 평균·성적 구간이 비슷하게(최상위권 몰림 방지) 한문·중국어 같은 선택과목 합반 묶음 계산 — 없으면 일반 반편성 초안에서 학생 맞바꾸기·교체 요청 입력지 학년마다 작업 저장 학기말 성적 수행평가 포함 조건 입력지 비밀번호·부탁 메시지 쓰던 입력지 옮겨 담기"}, {"k": "score", "ic": "📊", "t": "성적처리 프로그램", "one": "나이스 성적 엑셀로 석차·한 장 성적표 PDF, 수행평가 점수 점검까지", "q": "구글·한글 불필요 성적은 내 PC에만 반별·학년 전체 석차, 학생마다 한 장짜리 성적표 PDF 수행평가 일람표에서 배점표로 나올 수 없는 점수를 반·번호로 찾기 교과 선생님용: 정기시험 정오표·수행평가 점수를 학생에게 한 명씩 전체 화면으로 크게 보여 주기"}, {"k": "workplan", "ic": "🧩", "t": "업무분장 도우미", "one": "올해 업무분장으로 내년 조직을 설계하고, 희망원을 만들어 걷어 분석", "q": "한글 업무분장은 한글 필요 희망원 받기만 계정 연결 올해 업무분장(한글·엑셀)을 가져와 내년 인원에 맞게 자리 조정 설계 결과로 드롭다운 희망원 엑셀 만들기 받은 희망원을 모아 종합 분석 엑셀"}, {"k": "damyeon", "ic": "🗳️", "t": "다면평가 도우미", "one": "교감선생님 빈 양식을 넣으면 평가위원마다 순위 입력 엑셀(매크로 없음), 정량점수는 웹에서 함께", "q": "한글 불필요 정량점수 웹만 계정 연결 Ver.1 교육청 프로그램이 만든 빈 양식을 넣고 단추 한 번으로 평가위원별 순위 입력 엑셀 순위만 넣으면 정성평가 5개 항목 점수 — 교감 양식에 값 붙여넣기로 끝 정량평가 점수는 평가위원이 웹에서 직접 입력하고 모두 함께 보기"}];
+</script>
+
+<script>
+/* 교무부장 1년 업무 흐름 요약 — 업무흐름_페이지.py 가 만든다(처음 화면 '이번 달 교무 일'용). 직접 고치지 말 것 */
+var FLOW = {"cats": {"인사": {"label": "인사 · 임용", "color": "coral"}, "평가": {"label": "평가 · 성과", "color": "plum"}, "교육과정": {"label": "교육과정 · 학사", "color": "green"}, "교권": {"label": "교권 · 안전", "color": "blue"}, "위원회": {"label": "위원회 · 회의", "color": "sand"}, "대외": {"label": "보고 · 대외", "color": "olive"}}, "months": {"3": {"title": "학기 시작 정비", "sub": "가장 바쁜 달. 각종 위원회 구성과 인사·성과 업무가 몰립니다.", "items": [{"t": "인사자문위원회 (제1·2회)", "c": "인사", "f": "매년"}, {"t": "중등인사 자료 제출", "c": "인사", "f": "매년"}, {"t": "성과상여금", "c": "평가", "f": "매년"}, {"t": "교육활동 보호 안전망 구축", "c": "교권", "f": "매년"}, {"t": "학부모 상담주간 · 교육과정 설명회", "c": "대외", "f": "매년"}, {"t": "정보공시 · 각종 실태조사", "c": "대외", "f": "매년"}, {"t": "학기초 가정통신문 일괄 발송", "c": "대외", "f": "자주"}, {"t": "교육과정위원회 구성 · 개최", "c": "교육과정", "f": "자주"}, {"t": "학업성적관리위원회", "c": "위원회", "f": "자주"}]}, "4": {"title": "학기 운영", "sub": "다음 학년도 교육과정의 첫 단추와 법정 연수가 시작됩니다.", "items": [{"t": "선택과목 설문(현 1학년)", "c": "교육과정", "f": "매년"}, {"t": "교직원 법정·직무 연수", "c": "위원회", "f": "자주"}, {"t": "시험 시정 운영 가정통신문", "c": "교육과정", "f": "자주"}, {"t": "인사자문위원회 (시간강사 채용)", "c": "인사", "f": "자주"}, {"t": "교육활동 침해 예방교육", "c": "교권", "f": "자주"}, {"t": "체육대회 · 학교 행사 지원", "c": "대외", "f": "가끔"}, {"t": "의무교육관리위원회", "c": "위원회", "f": "가끔"}]}, "5": {"title": "학기 운영", "sub": "각종 조사·보고가 많고, 하반기 인사의 밑작업이 시작됩니다.", "items": [{"t": "민주적 학교운영 실태조사", "c": "대외", "f": "매년"}, {"t": "인사자문위원회", "c": "인사", "f": "매년"}, {"t": "명예퇴직 희망 신청(8월 말)", "c": "인사", "f": "가끔"}, {"t": "학업성적관리위원회", "c": "위원회", "f": "가끔"}, {"t": "교직원 워크숍 계획(7월 시행)", "c": "위원회", "f": "가끔"}, {"t": "스승의 날 관련 업무", "c": "대외", "f": "가끔"}]}, "6": {"title": "학기 마무리 준비", "sub": "겸직·휴복직 등 복무 업무와 방학 준비가 겹칩니다.", "items": [{"t": "겸직허가 심사위원회 (제1회)", "c": "위원회", "f": "매년"}, {"t": "휴직 · 복직 신청 처리", "c": "인사", "f": "매년"}, {"t": "인사자문위원회", "c": "인사", "f": "매년"}, {"t": "교육활동 보호 활동 점검", "c": "교권", "f": "자주"}, {"t": "여름철 폭염·재난 대비", "c": "교권", "f": "가끔"}, {"t": "조기등교 금지 가정통신문", "c": "대외", "f": "가끔"}]}, "7": {"title": "1학기 마무리", "sub": "방학 계획과 다음 학년도 교육과정·인사 준비가 함께 갑니다.", "items": [{"t": "여름방학 계획 수립", "c": "교육과정", "f": "매년"}, {"t": "겸직 실태조사 · 심사위원회(제2회)", "c": "위원회", "f": "매년"}, {"t": "인사자문위원회(복수 회차)", "c": "인사", "f": "매년"}, {"t": "교육과정 편성표 제출", "c": "교육과정", "f": "자주"}, {"t": "1학기 사정안 · 성적 처리", "c": "교육과정", "f": "자주"}, {"t": "1학기 교육과정 평가회 · 워크숍", "c": "교육과정", "f": "자주"}, {"t": "학교업무최적화 협의회", "c": "위원회", "f": "자주"}, {"t": "다면평가 기본계획 수립", "c": "평가", "f": "가끔"}]}, "8": {"title": "2학기 시작", "sub": "개학 전 인사 정비가 핵심입니다.", "items": [{"t": "2학기 기간제교사 채용", "c": "인사", "f": "매년"}, {"t": "퇴임식 · 송별회 · 9월 1일자 인사", "c": "인사", "f": "매년"}, {"t": "교육활동 보호 가정통신문 · 침해 현황 보고", "c": "교권", "f": "매년"}, {"t": "담임 임용 변경 · 업무분장 조정", "c": "인사", "f": "자주"}, {"t": "교육과정 편성표 · 교과교사 배정", "c": "교육과정", "f": "자주"}, {"t": "개학 안내 · 학부모 상담주간(9월) 안내", "c": "대외", "f": "자주"}]}, "9": {"title": "2학기 운영", "sub": "다음 학년도 교육과정 협의와 평가 업무가 시작됩니다.", "items": [{"t": "학부모 상담주간 · 진학 설명회", "c": "대외", "f": "매년"}, {"t": "교육과정위원회(교원수급·선택과목)", "c": "교육과정", "f": "매년"}, {"t": "다면평가 기본계획", "c": "평가", "f": "자주"}, {"t": "인사자문위원회", "c": "인사", "f": "자주"}, {"t": "교육활동 보호 집담회 · 예방교육", "c": "교권", "f": "자주"}, {"t": "장기재직휴가 계획", "c": "인사", "f": "가끔"}, {"t": "시도 간 교류 · 초빙 실태조사", "c": "인사", "f": "가끔"}]}, "10": {"title": "2학기 운영 · 인사 시즌", "sub": "현장체험학습과 다음 해 인사(전보·초빙·명퇴)가 몰립니다.", "items": [{"t": "현장체험학습 운영 지원", "c": "대외", "f": "매년"}, {"t": "수능 감독관 추천 · 명단 보고", "c": "대외", "f": "자주"}, {"t": "명예퇴직 신청 · 만기자 현황 보고", "c": "인사", "f": "자주"}, {"t": "전보유예 · 초빙 운영계획", "c": "인사", "f": "자주"}, {"t": "다면평가 관리위원회", "c": "평가", "f": "자주"}, {"t": "학교운영위원회 심의안 상정", "c": "위원회", "f": "자주"}, {"t": "2학기 기간제교사 채용(결원)", "c": "인사", "f": "자주"}, {"t": "학교교육활동 만족도 조사", "c": "대외", "f": "가끔"}]}, "11": {"title": "다음 학년도 준비", "sub": "수능 대응과 내년 교육과정·인사 밑그림을 그립니다.", "items": [{"t": "수능 시정 변경 · 임시휴업 · 복무 안내", "c": "교육과정", "f": "자주"}, {"t": "교과교사 수요현황 제출", "c": "교육과정", "f": "자주"}, {"t": "교육과정위원회(교원조직예정표)", "c": "교육과정", "f": "자주"}, {"t": "다면평가 실시 계획", "c": "평가", "f": "자주"}, {"t": "학폭 예방 기여교원 승진 가산점", "c": "평가", "f": "자주"}, {"t": "휴복직 서류 제출", "c": "인사", "f": "자주"}, {"t": "인사자문위원회(초빙·가산점·분장)", "c": "인사", "f": "자주"}, {"t": "청렴·갑질 근절 추진", "c": "교권", "f": "가끔"}]}, "12": {"title": "학년 마무리", "sub": "평가회·다면평가·예산과 함께 내년 업무분장이 정해집니다.", "items": [{"t": "2학기 교육과정 평가회", "c": "교육과정", "f": "매년"}, {"t": "다면평가 실시", "c": "평가", "f": "자주"}, {"t": "겨울방학 계획 · 진급(졸업)사정회", "c": "교육과정", "f": "자주"}, {"t": "교육과정 편성표(3차) 제출", "c": "교육과정", "f": "자주"}, {"t": "본예산 요구서 · 자치학교 정산", "c": "대외", "f": "자주"}, {"t": "학교자체평가 결과보고서", "c": "대외", "f": "자주"}, {"t": "인사자문위원회(업무분장·규정)", "c": "인사", "f": "자주"}, {"t": "학교업무최적화 협의회(2학기)", "c": "위원회", "f": "가끔"}]}, "1": {"title": "학년말 · 새 학년 준비", "sub": "졸업·종업을 마치고 다음 해 반배정과 채용 준비로 넘어갑니다.", "items": [{"t": "졸업식 · 종업식(방학식)", "c": "교육과정", "f": "자주"}, {"t": "반편성 · 반배정", "c": "교육과정", "f": "자주"}, {"t": "신입생 예비소집", "c": "교육과정", "f": "자주"}, {"t": "겸직 실태조사 결과 제출", "c": "위원회", "f": "자주"}, {"t": "시간강사 인력풀 · 채용 준비", "c": "인사", "f": "가끔"}, {"t": "업무분장 1차안 · 워크숍 준비", "c": "인사", "f": "가끔"}, {"t": "교육과정 운영계획 수립 중점사항", "c": "교육과정", "f": "가끔"}]}, "2": {"title": "새 학년 준비", "sub": "업무분장 발표 → 워크숍 → 입학식. 한 해 운영의 뼈대를 세웁니다.", "items": [{"t": "업무분장 발표 · 인수인계", "c": "인사", "f": "매년"}, {"t": "기간제·시간강사 채용", "c": "인사", "f": "매년"}, {"t": "학사일정 확정 · 제출", "c": "교육과정", "f": "매년"}, {"t": "학교자체평가 계획", "c": "대외", "f": "매년"}, {"t": "부장·전교직원 워크숍", "c": "위원회", "f": "매년"}, {"t": "내부 위임 전결 규정 정비", "c": "위원회", "f": "자주"}, {"t": "겸임·교과시수·순회 협의", "c": "교육과정", "f": "자주"}, {"t": "반편성 · 입학식", "c": "교육과정", "f": "자주"}]}}};
+</script>
+
+<style>
+/* 2026-12-12 처음 화면 개편(시안 A · 찾기 먼저): 큰 찾기 칸 → 세 갈래 입구 → 이번 달 교무 일 */
+.home{max-width:900px;margin:0 auto;padding:52px 16px 20px;width:100%}
+.home .eyebrow{font-size:13px;font-weight:700;color:var(--muted)}
+.home h1{font-size:clamp(30px,5vw,42px);line-height:1.2;letter-spacing:-.025em;margin:8px 0 22px}
+.home h1 em{font-style:normal;color:var(--green)}
+.home p.lead{color:var(--muted);font-size:16px;margin:0 0 22px}
+.find{position:relative}
+.find input{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 150px 16px 48px;
+  font-size:16.5px;box-shadow:0 4px 14px rgba(43,38,34,.05);font-family:inherit;color:var(--ink)}
+.find input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #E6EFE7}
+.find::before{content:"🔍";position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.6}
+.find .cnt{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:700;
+  background:var(--bg);border-radius:7px;padding:3px 8px;pointer-events:none}
+@media(max-width:560px){.find input{padding-right:16px}.find .cnt{display:none}}
+.res{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden;display:none}
+.res.on{display:block}
+.res a{display:flex;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line-soft)}
+.res a:first-child{border-top:0}
+.res a:hover,.res a.cur{background:var(--bg)}
+.res .e{width:34px;height:34px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:17px;flex:none}
+.res .t{flex:1;min-width:0}.res .t b{font-size:15px}.res .t small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .k{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;flex:none}
+.k-r{background:#E3ECE5;color:#2F4E3A}.k-p{background:#F6E5D2;color:#8A4A14}.k-f{background:#DDE5EE;color:#3E5C7E}
+.res .none{padding:14px 16px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 0}
+.chips .l{font-size:12.5px;color:var(--faint);font-weight:700;margin-right:2px}
+.chips a{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:700;text-decoration:none}
+.chips a:hover{border-color:var(--green)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+@media(max-width:760px){.doors{grid-template-columns:1fr}}
+.door{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:18px;transition:.15s}
+.door:hover{border-color:#CFC3AE;transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,40,20,.08)}
+.door .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:8px}
+.door h2{margin:0;font-size:17px}.door .d{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.door .go{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#2F5538}
+.month{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px 12px;margin-top:14px}
+.month .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
+.month .hd b{font-size:17px}.month .hd span{font-size:13px;color:var(--muted)}
+.month .hd a{margin-left:auto;font-size:13px;font-weight:700;color:#2F5538;text-decoration:none}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:620px){.mlist{grid-template-columns:1fr}}
+.mlist div{display:flex;gap:8px;align-items:center;font-size:14px;padding:7px 0;border-top:1px dashed var(--line)}
+.ct{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;flex:none}
+.ct.coral{background:#F6E5D2;color:#8A4A14}.ct.plum{background:#F4E1E7;color:#8C2F55}.ct.green{background:#E3ECE5;color:#2F4E3A}
+.ct.blue{background:#DDE5EE;color:#3E5C7E}.ct.sand{background:#FBF0DC;color:#7A5B00}.ct.olive{background:#E9EFDC;color:#5C6B3C}
+.fq{margin-left:auto;font-size:11px;color:var(--faint);flex:none}
+.sidelinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 2px 0;font-size:13.5px}
+.sidelinks a{text-decoration:none;font-weight:700;color:#35526E;background:#EEF4F9;border:1px solid #C9DAE8;border-radius:999px;padding:6px 14px}
+.sidelinks a:hover{background:#DCE8F2}
+.sidelinks .nt{color:var(--muted);font-size:12.5px}
+.visits{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:14px 2px 0;font-size:13px;color:var(--muted);opacity:0;transition:opacity .4s}
+.visits.on{opacity:1}
+.visits .t{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.visits .t b{color:var(--ink);font-weight:800;font-size:14px;margin-left:3px}
+.visits .n{font-size:12.5px;color:var(--faint)}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="kicker">학교 선생님을 위한 Windows 프로그램</p>
-    <h1>학교업무 자동화</h1>
-    <p class="lead">설문, 신청, 배정, 결보강 일지, 희망원 받기처럼 여러 사람이 휴대폰이나 PC로 참여하는 학교 업무를 위해, 선생님 본인의 구글 계정에 구글앱을 만들어 줍니다.</p>
-    <p class="date"><a href="#english">English description</a></p>
-  </header>
-
+<main class="home">
+  <div class="eyebrow">🧰 학교업무 자동화 · 학교 업무 도구함</div>
+  <h1>찾는 일을 <em>바로</em> 적어 보세요</h1>
+  <div class="find"><input id="q" type="search" placeholder="예: 연가, 결석, 학교폭력, 시간표, 성적표…" autocomplete="off" aria-label="찾기"><span class="cnt" id="cnt"></span></div>
+  <div class="res" id="res"></div>
+  <div class="chips" id="chips"><span class="l">많이 찾는 것</span></div>
+  <div class="doors">
+    <a class="door" data-go="hub"><span class="ic" style="background:#E3ECE5">📘</span><h2>규정 · 매뉴얼</h2>
+      <p class="d" id="dHub">기준과 절차</p></a>
+    <a class="door" data-go="programs"><span class="ic" style="background:#F6E5D2">🛠️</span><h2>업무 자동화 프로그램</h2>
+      <p class="d" id="dProg">무료 프로그램</p></a>
+    <a class="door" data-go="flow"><span class="ic" style="background:#DDE5EE">🗓️</span><h2>교무부장 1년 흐름</h2>
+      <p class="d" id="dFlow">달마다 돌아오는 일</p></a>
+  </div>
+  <div class="month" id="month"></div>
+  <div class="sidelinks">
+    <a data-go="gas">🔗 구글 연동 준비</a>
+  </div>
+<style>
+.ginfo{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.ginfo>h2{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.ginfo>.lead2{margin:0 0 16px;color:var(--muted);font-size:15px}
+.ginfo section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.ginfo h3{font-size:17px;margin:0 0 10px}
+.ginfo p{margin:10px 0 0;font-size:14.5px}
+.ginfo a{color:var(--green-dk)}
+.ginfo table{width:100%;border-collapse:collapse;font-size:14px}
+.ginfo th,.ginfo td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+.ginfo th{background:var(--sand);font-size:13px;color:var(--muted)}
+.ginfo th:first-child,.ginfo td:first-child{width:36%}
+.ginfo tr:last-child td{border-bottom:0}
+.ginfo .steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.ginfo .steps li{counter-increment:s;position:relative;padding-left:40px;font-size:14.5px}
+.ginfo .steps li+li{margin-top:12px}
+.ginfo .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;line-height:27px;text-align:center}
+.ginfo .steps b,.ginfo .steps span{display:block}
+.ginfo .steps span,.ginfo .note{color:var(--muted)}
+.ginfo .en{font-size:14px;color:var(--muted)}
+.ginfo .en ul{margin:8px 0 0;padding-left:20px}
+.ginfo code{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.glinks{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:14px;margin:16px 2px 0}
+</style>
+<div class="ginfo" id="app">
+  <h2>학교업무 자동화 앱과 구글 계정</h2>
+  <p class="lead2">설문, 신청, 배정, 결보강 일지, 희망원 받기처럼 여러 사람이 휴대폰이나 PC로 참여하는 학교 업무를 위해, 선생님 본인의 구글 계정에 구글앱을 만들어 줍니다. <a href="#english">English description</a></p>
   <section>
-    <h2>이 이름으로 구글 로그인을 쓰는 프로그램</h2>
+    <h3>이 이름으로 구글 로그인을 쓰는 프로그램</h3>
     <table>
       <thead><tr><th>프로그램</th><th>구글 계정에 만드는 것</th></tr></thead>
       <tbody>
@@ -29,9 +470,8 @@
       </tbody>
     </table>
   </section>
-
   <section>
-    <h2>어떻게 쓰나요</h2>
+    <h3>어떻게 쓰나요</h3>
     <ol class="steps">
       <li><b>PC에서 프로그램 실행</b><span>명렬표 등 업무 자료는 선생님 PC에 저장됩니다.</span></li>
       <li><b>본인 구글 계정으로 로그인</b><span>구글앱을 만들고 고치는 데 필요한 권한만 요청합니다.</span></li>
@@ -39,9 +479,8 @@
       <li><b>주소나 QR로 참여</b><span>응답은 선생님 구글 계정에 모이고, 프로그램으로 내려받습니다.</span></li>
     </ol>
   </section>
-
   <section>
-    <h2>구글 권한을 요청하는 까닭</h2>
+    <h3>구글 권한을 요청하는 까닭</h3>
     <table>
       <thead><tr><th>권한</th><th>쓰는 곳</th></tr></thead>
       <tbody>
@@ -53,9 +492,8 @@
     </table>
     <p class="note">만들어진 웹앱은 선생님 본인의 앱이며, 처음 쓸 때 선생님이 권한을 따로 승인합니다. 자료는 프로그램을 만든 사람에게 전달되지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</p>
   </section>
-
   <section lang="en" class="en" id="english">
-    <h2>About this app (English)</h2>
+    <h3>About this app (English)</h3>
     <p><b>학교업무 자동화</b> (School Work Automation) is a set of five Windows desktop programs for Korean school teachers. Each program creates Google Apps Script web apps and Google Sheets in the teacher's own Google account, for school tasks such as surveys, sign-ups, club assignment, class elections, substitute-teaching logs, duty preference forms and peer evaluation.</p>
     <p><b>Why it requests Google user data</b></p>
     <ul>
@@ -66,11 +504,88 @@
     </ul>
     <p>Data stays on the teacher's PC and in the teacher's own Google account. It is not sent to the developer. See the <a href="privacy.html">privacy policy</a>.</p>
   </section>
-
-  <footer>
+  <div class="glinks">
     <a href="privacy.html">개인정보처리방침 (Privacy Policy)</a>
     <span>문의: <a href="mailto:lakeluise1983@gmail.com">lakeluise1983@gmail.com</a></span>
-  </footer>
+  </div>
+</div>
 </main>
+<div class="footer">운리중학교 교무기획부</div>
+<script>
+(function(){
+  var CATS_ = (typeof CATS !== 'undefined') ? CATS : [], PROGS_ = (typeof PROGS !== 'undefined') ? PROGS : [];
+  var FLOW_ = (typeof FLOW !== 'undefined') ? FLOW : { cats: {}, months: {} };
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function e(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* ── 찾기 목록: 규정 도구 + 프로그램 + 업무 흐름 ── */
+  var IDX = [], seen = {}, nTool = 0;
+  CATS_.forEach(function(c){ c.items.forEach(function(it){
+    if (!it.ready) return;
+    var id = it.k + (it.h || '');
+    if (seen[id]) return; seen[id] = 1;
+    if (!it.h) nTool++;
+    IDX.push({ kind: 'r', go: it.k, hash: it.h || '', e: it.e, t: it.t, d: it.d, s: norm(it.t + it.d + (it.q || '') + c.t), key: it.key });
+  }); });
+  PROGS_.forEach(function(p){
+    IDX.push({ kind: 'p', go: 'programs', hash: p.k, e: p.ic, t: p.t, d: p.one, s: norm(p.t + p.one + p.q) });
+  });
+  var nFlow = 0;
+  Object.keys(FLOW_.months).forEach(function(m){ FLOW_.months[m].items.forEach(function(it){
+    nFlow++;
+    IDX.push({ kind: 'f', go: 'flow', hash: 'm' + m, e: '🗓️', t: it.t, d: m + '월 · ' + FLOW_.months[m].title, s: norm(it.t + it.c + m + '월') });
+  }); });
+  var KIND = { r: ['규정', 'k-r'], p: ['프로그램', 'k-p'], f: ['흐름', 'k-f'] };
+
+  document.getElementById('cnt').textContent = '도구 ' + nTool + ' · 프로그램 ' + PROGS_.length;
+  if (nTool) document.getElementById('dHub').textContent = '기준과 절차 ' + nTool + '가지';
+  if (PROGS_.length) document.getElementById('dProg').textContent = '무료 프로그램 ' + PROGS_.length + '개';
+  if (nFlow) document.getElementById('dFlow').textContent = '3월부터 2월까지 ' + nFlow + '건';
+
+  var q = document.getElementById('q'), res = document.getElementById('res'), cur = -1;
+  function search(){
+    var w = norm(q.value); cur = -1;
+    if (!w){ res.classList.remove('on'); res.innerHTML = ''; return; }
+    var hit = IDX.filter(function(x){ return x.s.indexOf(w) >= 0; });
+    hit.sort(function(a, b){                       // 이름에 들어 있으면 위로, 그다음 규정 → 프로그램 → 흐름
+      var ta = norm(a.t).indexOf(w) >= 0 ? 0 : 1, tb = norm(b.t).indexOf(w) >= 0 ? 0 : 1;
+      return ta - tb || 'rpf'.indexOf(a.kind) - 'rpf'.indexOf(b.kind);
+    });
+    hit = hit.slice(0, 8);
+    res.innerHTML = hit.length ? hit.map(function(x){
+      return '<a data-go="' + x.go + '"' + (x.hash ? ' data-hash="' + e(x.hash) + '"' : '') + '><span class="e">' + x.e + '</span>' +
+        '<span class="t"><b>' + e(x.t) + '</b><small>' + e(x.d) + '</small></span><span class="k ' + KIND[x.kind][1] + '">' + KIND[x.kind][0] + '</span></a>';
+    }).join('') : '<div class="none">찾는 것이 없어요. 다른 낱말로 적거나 아래 갈래에서 둘러보세요.</div>';
+    res.classList.add('on'); wireLinks(res);
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', function(ev){
+    var as = res.querySelectorAll('a'); if (!as.length) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+      ev.preventDefault(); cur = (cur + (ev.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+      as.forEach(function(a, i){ a.classList.toggle('cur', i === cur); });
+    } else if (ev.key === 'Enter'){ (as[cur < 0 ? 0 : cur]).click(); }
+  });
+
+  /* ── 많이 찾는 것: 중요 표시 도구 + 프로그램 하나 ── */
+  var chips = document.getElementById('chips'), pick = IDX.filter(function(x){ return x.kind === 'r' && x.key; }).slice(0, 3);
+  var sw = IDX.filter(function(x){ return x.kind === 'p' && x.hash === 'swap'; })[0]; if (sw) pick.push(sw);
+  chips.innerHTML += pick.map(function(x){
+    return '<a data-go="' + x.go + '"' + (x.hash ? ' data-hash="' + e(x.hash) + '"' : '') + '>' + e(x.t) + '</a>'; }).join('');
+  if (!pick.length) chips.style.display = 'none';
+
+  /* ── 이번 달 교무 일 (한국 시간 기준 달) ── */
+  var kst = new Date(Date.now() + 9 * 3600 * 1000), mm = String(kst.getUTCMonth() + 1), mo = FLOW_.months[mm];
+  var box = document.getElementById('month');
+  if (mo){
+    var its = mo.items.slice().sort(function(a, b){ return '매년자주가끔'.indexOf(a.f) - '매년자주가끔'.indexOf(b.f); }).slice(0, 4);
+    box.innerHTML = '<div class="hd"><b>' + mm + '월 교무 일</b><span>' + e(mo.title) + '</span>' +
+      '<a data-go="flow" data-hash="m' + mm + '">전체 보기 →</a></div><div class="mlist">' +
+      its.map(function(it){ var c = FLOW_.cats[it.c] || {};
+        return '<div><span class="ct ' + (c.color || '') + '">' + e((c.label || it.c).split(' · ')[0]) + '</span>' + e(it.t) + '</div>'; }).join('') + '</div>';
+  } else box.style.display = 'none';
+  wireLinks(document);
+})();
+</script>
 </body>
 </html>
